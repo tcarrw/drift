@@ -10,27 +10,14 @@
 <meta property="og:title" content="Drift — Dream Mirror / Sky Drift" />
 <meta property="og:description" content="Remembered motion, lucid trance, and a quiet self-check." />
 <style>
-  /* ===== Sky Drift Theme (mist-emerald / ice-gold / late-sun blue) ===== */
   :root{
-    --bg:#0a1110;            /* deep green-black */
-    --ink:#eef7f2;           /* pearl ink */
-    --muted:#b9d8c9;         /* seafoam text */
-    --emerald:#20bf7a;       /* primary green */
-    --emerald-soft:#169a61;  /* hover green */
-    --gold:#f0e6c2;          /* ice-gold accent */
-    --blue:#7fb0ff;          /* late-sun blue */
-    --ring:rgba(32,191,122,.45);
-    --card:rgba(255,255,255,.06);
-    --grid:rgba(255,255,255,.06);
-    --focus:2px solid var(--emerald);
-    --shadow:0 12px 34px rgba(0,0,0,.28);
+    --bg:#0a1110; --ink:#eef7f2; --muted:#b9d8c9; --emerald:#20bf7a; --emerald-soft:#169a61;
+    --gold:#f0e6c2; --blue:#7fb0ff; --ring:rgba(32,191,122,.45); --card:rgba(255,255,255,.06);
+    --grid:rgba(255,255,255,.06); --focus:2px solid var(--emerald); --shadow:0 12px 34px rgba(0,0,0,.28);
     --ok:#20bf7a; --warn:#f0e6c2; --bad:#ff6b6b;
   }
   @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f6fbf8; --ink:#0d1613; --muted:#3b5f52; --card:rgba(0,0,0,.045);
-      --grid:rgba(0,0,0,.06); --ring:rgba(32,191,122,.25);
-    }
+    :root{ --bg:#f6fbf8; --ink:#0d1613; --muted:#3b5f52; --card:rgba(0,0,0,.045); --grid:rgba(0,0,0,.06); --ring:rgba(32,191,122,.25); }
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -44,54 +31,41 @@
     color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
   a{color:var(--emerald); text-decoration:none}
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
-    outline:var(--focus); outline-offset:3px; border-radius:10px
-  }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{ outline:var(--focus); outline-offset:3px; border-radius:10px }
   header, main, footer{width:min(1080px,92vw); margin:0 auto}
   header{padding:28px 0 8px}
   .row{display:flex; flex-wrap:wrap; align-items:center; gap:14px}
   .brand{display:flex; align-items:center; gap:12px}
-  .glyph{
-    width:22px; height:22px; border:1px solid var(--ring); border-radius:50%; position:relative; box-shadow:var(--shadow);
-    background: radial-gradient(circle at 65% 35%, var(--emerald), transparent 62%);
-  }
+  .glyph{ width:22px; height:22px; border:1px solid var(--ring); border-radius:50%; position:relative; box-shadow:var(--shadow);
+    background: radial-gradient(circle at 65% 35%, var(--emerald), transparent 62%); }
   nav{margin-left:auto; display:flex; gap:12px; flex-wrap:wrap}
-  .btn{
-    appearance:none; border:1px solid var(--emerald-soft); background:transparent; color:var(--ink);
+  .btn{ appearance:none; border:1px solid var(--emerald-soft); background:transparent; color:var(--ink);
     padding:9px 12px; border-radius:12px; font-weight:600; cursor:pointer;
-    transition:transform .12s ease, border-color .12s ease, background .12s ease;
-  }
+    transition:transform .12s ease, border-color .12s ease, background .12s ease; }
   .btn:hover{transform:translateY(-1px); border-color:var(--emerald)}
   .btn.active{background:var(--card)}
   .hero{padding:64px 0 28px; position:relative; overflow:hidden}
   .title{font-size: clamp(28px, 4.4vw, 56px); line-height:1.02; letter-spacing:-.02em; margin:6px 0 10px}
   .subtitle{color:var(--muted); font-size: clamp(14px, 1.6vw, 18px)}
-  .grid{
-    position:absolute; inset:-80px -8vw 0; pointer-events:none;
+  .grid{ position:absolute; inset:-80px -8vw 0; pointer-events:none;
     background:
       linear-gradient(0deg, transparent, transparent 96%, var(--grid) 96%) 0 0/100% 28px,
       linear-gradient(90deg, transparent, transparent 96%, var(--grid) 96%) 0 0/28px 100%;
-    mask-image: radial-gradient(1200px 600px at 50% -10%, black, transparent 62%);
-  }
+    mask-image: radial-gradient(1200px 600px at 50% -10%, black, transparent 62%); }
   .tag{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; border:1px solid var(--ring); background:var(--card)}
   .alive{position:relative; isolation:isolate}
-  .alive::after{
-    content:""; position:absolute; inset:-2px; z-index:-1; border-radius:16px;
+  .alive::after{ content:""; position:absolute; inset:-2px; z-index:-1; border-radius:16px;
     background: conic-gradient(from 180deg at 50% 50%, rgba(32,191,122,.0), rgba(32,191,122,.14), rgba(32,191,122,.0) 65%);
-    filter: blur(18px); opacity:.65; animation: drift 12s linear infinite;
-  }
+    filter: blur(18px); opacity:.65; animation: drift 12s linear infinite; }
   @keyframes drift{to{transform:rotate(360deg)}}
   .cards{display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:14px; margin:24px 0 12px}
-  .card{
-    background:var(--card); border:1px solid transparent; padding:16px 14px; border-radius:16px;
-    transition:border-color .16s ease, transform .12s ease, background .18s ease;
-  }
+  .card{ background:var(--card); border:1px solid transparent; padding:16px 14px; border-radius:16px;
+    transition:border-color .16s ease, transform .12s ease, background .18s ease; }
   .card:hover{border-color:var(--ring); transform:translateY(-1px)}
   h2{font-size:clamp(18px,2.2vw,24px); margin:16px 0 8px}
   h3{font-size:clamp(16px,2vw,20px); margin:12px 0 6px}
   ul{margin:8px 0 0 18px; padding:0}
   .note{border-left:3px solid var(--emerald); padding:10px 12px; background:var(--card); border-radius:8px}
-  .tiny{font-size:12.5px; opacity:.82}
   footer{padding:40px 0 64px; color:var(--muted)}
   .controls{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
   .slider{appearance:none; width:180px; height:4px; border-radius:999px; background:linear-gradient(90deg, var(--emerald), var(--gold), var(--blue))}
@@ -99,9 +73,7 @@
   .mono{font-variant-numeric: tabular-nums}
   .grid2{display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:10px}
   .status-pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid var(--ring); background:var(--card)}
-  .ok{border-color:rgba(32,191,122,.6)}
-  .warn{border-color:rgba(240,230,194,.65)}
-  .bad{border-color:rgba(255,107,107,.65)}
+  .ok{border-color:rgba(32,191,122,.6)} .warn{border-color:rgba(240,230,194,.65)} .bad{border-color:rgba(255,107,107,.65)}
   .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
 </style>
 </head>
@@ -127,7 +99,7 @@
       <span aria-hidden="true">🫧</span> remembered motion · emerald calm
     </div>
     <h1 class="title">Flow until you<br/>forget who moved first.</h1>
-    <p class="subtitle">Drift is the **dream of motion**—Monique’s kinetic field remembered as sky. Quiet instrument, gentle checks, no rush.</p>
+    <p class="subtitle">Drift is the <strong>dream of motion</strong>—Monique’s kinetic field remembered as sky. Quiet instrument, gentle checks, no rush.</p>
 
     <!-- About -->
     <div id="about" class="cards" style="margin-top:26px">
@@ -139,7 +111,7 @@
         <h2>How to use</h2>
         <ul>
           <li>Press <em>Begin</em> to open a soft 124→128 Hz blend.</li>
-          <li>Use <em>Glow</em> (volume) and <em>Drift</em> (± cents) as needed.</li>
+          <li>Use <em>Blend</em> (124→128), <em>Glow</em> (volume), and <em>Drift</em> (± cents).</li>
           <li>Run <em>Self-Check</em> if anything feels off.</li>
         </ul>
       </article>
@@ -153,7 +125,7 @@
     <div id="sound" class="cards">
       <article class="card">
         <h2>Sound · Lucid Drift</h2>
-        <p class="tiny">iOS-safe WebAudio. No autoplay. Two oscillators (124 & 128 Hz) with gentle crossfade + slow detune for “sky” movement.</p>
+        <p class="tiny">iOS-safe WebAudio. No autoplay. Two oscillators (124 &amp; 128 Hz) with gentle crossfade + slow detune for “sky” movement.</p>
         <div class="controls" role="group" aria-label="Drift tone controls">
           <button id="btn" class="btn" aria-pressed="false" aria-label="Begin drift tone">Begin</button>
           <label for="mix" class="sr-only">Blend</label>
@@ -165,6 +137,7 @@
           <label for="det" class="sr-only">Drift amount</label>
           <input id="det" class="slider" type="range" min="0" max="30" step="1" value="5" />
           <span class="tiny">Drift: <span id="dnum" class="mono">5</span>¢</span>
+          <button id="burst" class="btn" aria-label="Play a short test tone burst">Test Tone Burst</button>
         </div>
         <p class="tiny">Tip: breathe 4 in · 6 out. If you feel pressure, lower Glow.</p>
       </article>
@@ -183,6 +156,7 @@
         <div class="controls" style="margin-top:10px">
           <button id="rerun" class="btn" aria-label="Re-run self checks">Re-run</button>
           <button id="copyDiag" class="btn" aria-label="Copy diagnostic report">Copy report</button>
+          <button id="exportJSON" class="btn" aria-label="Download diagnostic report as JSON">Export JSON</button>
           <span id="chkStatus" class="tiny" role="status"></span>
         </div>
       </article>
@@ -236,6 +210,7 @@
   var mix=document.getElementById('mix'), mnum=document.getElementById('mnum');
   var vol=document.getElementById('vol'), vnum=document.getElementById('vnum');
   var det=document.getElementById('det'), dnum=document.getElementById('dnum');
+  var burstBtn=document.getElementById('burst');
 
   // restore saved volume & blend
   try{
@@ -245,13 +220,16 @@
     if(sm!==null){ mix.value = sm; mnum.textContent = Number(sm).toFixed(2); }
   }catch(e){}
 
+  function ensureCtx(){
+    if(ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
   function setGains(){
     if(!gain || !oscA || !oscB) return;
-    // crossfade: mix 0 = A (124 Hz), 1 = B (128 Hz)
     var m = Number(mix.value);
     var a = Math.cos(m * Math.PI/2);
     var b = Math.sin(m * Math.PI/2);
-    // implement via two per-osc gains to keep global gain as master
     if(!oscA._g){ oscA._g = ctx.createGain(); oscA.connect(oscA._g); oscA._g.connect(gain); }
     if(!oscB._g){ oscB._g = ctx.createGain(); oscB.connect(oscB._g); oscB._g.connect(gain); }
     oscA._g.gain.value = a;
@@ -259,8 +237,10 @@
   }
 
   function startAudio(){
-    if(started) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if(started){
+      return;
+    }
+    ensureCtx();
     gain = ctx.createGain();
     gain.gain.value = Number(vol.value);
 
@@ -272,24 +252,20 @@
     oscB.type = 'sine';
     oscB.frequency.value = 128;
 
-    // gentle drift detune via LFO
     lfo = ctx.createOscillator();
     lfo.type = 'sine';
     lfo.frequency.value = 0.06;
     lfoGain = ctx.createGain();
     lfoGain.gain.value = Number(det.value); // cents
     lfo.connect(lfoGain);
-    lfoGain.connect(oscB.detune); // drift the 128Hz voice for "sky"
+    lfoGain.connect(oscB.detune);
 
-    // connect
     oscA.connect(gain);
     oscB.connect(gain);
     gain.connect(ctx.destination);
 
-    // set crossfade once graph exists
     setGains();
 
-    // start
     oscA.start();
     oscB.start();
     lfo.start();
@@ -303,7 +279,7 @@
   function stopAudio(){
     if(!started) return;
     try{ oscA.stop(); oscB.stop(); lfo.stop(); ctx.close(); }catch(e){}
-    started=false;
+    started=false; ctx=null; gain=null; oscA=null; oscB=null; lfo=null; lfoGain=null;
     btn.textContent = 'Begin';
     btn.setAttribute('aria-pressed','false');
     btn.classList.remove('active');
@@ -328,37 +304,57 @@
     if(lfoGain){ lfoGain.gain.value = Number(this.value); }
   });
 
+  // ===== Test Tone Burst (200ms with gentle envelope) =====
+  burstBtn.addEventListener('click', function(){
+    ensureCtx();
+    var now = ctx.currentTime;
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 440; // safe, neutral test
+    g.gain.setValueAtTime(0, now);
+    var level = Math.min(0.3, Number(vol.value) || 0.2); // cap burst loudness
+    g.gain.linearRampToValueAtTime(level, now + 0.02);   // 20ms fade-in
+    g.gain.linearRampToValueAtTime(0, now + 0.22);       // 200ms sustain + 20ms fade-out
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  });
+
   // ===== Self-Check =====
   var checksEl = document.getElementById('checks');
   var rerun = document.getElementById('rerun');
   var copyDiag = document.getElementById('copyDiag');
+  var exportJSON = document.getElementById('exportJSON');
   var chkStatus = document.getElementById('chkStatus');
+  var lastReport = '';
+  var lastJSON = {};
 
   function pill(label, state, detail){
     var div = document.createElement('div');
     div.className = 'status-pill ' + (state==='ok'?'ok':state==='warn'?'warn':'bad');
-    var dot = document.createElement('span');
-    dot.setAttribute('aria-hidden','true');
-    dot.textContent = state==='ok'?'●':state==='warn'?'●':'●';
-    var strong = document.createElement('strong'); strong.textContent = label;
+    var strong = document.createElement('strong'); strong.textContent = label + ' ';
     var small = document.createElement('span'); small.className='tiny'; small.textContent = detail || '';
-    div.appendChild(dot); div.appendChild(strong); div.appendChild(small);
+    div.appendChild(strong); div.appendChild(small);
     return div;
   }
 
   function check(){
     checksEl.innerHTML = '';
     var report = [];
+    var data = { timestamp: new Date().toISOString() };
 
     // 1) WebAudio support
     var hasAudio = !!(window.AudioContext || window.webkitAudioContext);
     checksEl.appendChild(pill('AudioContext', hasAudio?'ok':'bad', hasAudio?'available':'not found'));
     report.push('AudioContext: ' + (hasAudio?'available':'not found'));
+    data.audioContext = hasAudio;
 
     // 2) User gesture state (whether audio started)
     var audioStarted = started;
     checksEl.appendChild(pill('User Gesture', audioStarted?'ok':'warn', audioStarted?'engaged':'tap Begin to unlock'));
     report.push('User Gesture: ' + (audioStarted?'engaged':'locked (tap Begin)'));
+    data.userGesture = audioStarted;
 
     // 3) LocalStorage
     var ls = 'ok';
@@ -366,42 +362,52 @@
     catch(e){ ls = 'bad'; }
     checksEl.appendChild(pill('Local Storage', ls, ls==='ok'?'ok':'blocked'));
     report.push('LocalStorage: ' + (ls==='ok'?'ok':'blocked'));
+    data.localStorage = (ls==='ok');
 
     // 4) Clipboard API
     var clip = (navigator.clipboard && navigator.clipboard.writeText) ? 'ok' : 'warn';
     checksEl.appendChild(pill('Clipboard', clip, clip==='ok'?'write available':'fallback mode'));
     report.push('Clipboard: ' + (clip==='ok'?'write available':'fallback'));
+    data.clipboardWrite = (clip==='ok');
 
     // 5) Prefers-reduced-motion
     var prm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     checksEl.appendChild(pill('Motion Pref', prm?'warn':'ok', prm?'reduced':'normal'));
     report.push('Prefers Reduced Motion: ' + (prm?'yes':'no'));
+    data.prefersReducedMotion = prm;
 
-    // 6) Device width
+    // 6) Viewport
     var w = Math.round(window.innerWidth);
     var ww = (w<360)?'warn':'ok';
     checksEl.appendChild(pill('Viewport', ww, w+' px'));
     report.push('Viewport: ' + w + 'px');
+    data.viewportWidth = w;
 
-    // 7) Power mode hint
-    var power = 'warn';
+    // 7) Battery hint
+    data.battery = 'unknown';
     if('getBattery' in navigator && typeof navigator.getBattery==='function'){
       navigator.getBattery().then(function(bat){
-        var low = (bat.level<=0.15 || bat.charging===false && bat.level<=0.25);
+        var low = (bat.level<=0.15 || (bat.charging===false && bat.level<=0.25));
         var txt = low?'low':'normal';
         var node = pill('Battery Hint', low?'warn':'ok', txt);
         checksEl.appendChild(node);
         report.push('Battery: ' + txt);
+        data.battery = txt;
+        lastReport = report.join('\n');
+        lastJSON = data;
       });
     } else {
       checksEl.appendChild(pill('Battery Hint', 'warn', 'unknown'));
       report.push('Battery: unknown');
+      data.battery = 'unknown';
     }
 
-    return report.join('\n');
+    lastReport = report.join('\n');
+    lastJSON = data;
+    return lastReport;
   }
 
-  var lastReport = check();
+  check();
 
   rerun.addEventListener('click', function(){
     lastReport = check();
@@ -422,8 +428,18 @@
     }
   });
 
-  // Recompute crossfade if resized significantly
-  window.addEventListener('resize', function(){ /* no-op beyond self-check viewport */ });
+  // ===== Export JSON =====
+  exportJSON.addEventListener('click', function(){
+    var data = lastJSON && lastJSON.timestamp ? lastJSON : { note: 'run self-check first', timestamp: new Date().toISOString() };
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'drift-selfcheck-' + data.timestamp.replace(/[:.]/g,'-') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); document.body.removeChild(a); }, 0);
+  });
 
 })();
 </script>
